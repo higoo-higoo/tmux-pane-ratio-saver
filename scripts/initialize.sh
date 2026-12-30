@@ -23,15 +23,15 @@ dispatch_command=$(quote_shell_word "$SCRIPT_DIR/dispatch.sh")
 hook_index=9871
 
 "$PRS_TMUX" set-hook -g "window-layout-changed[$hook_index]" \
-    "run-shell -b \"$dispatch_command layout '#{hook_window}'\""
+    "run-shell -b \"$dispatch_command layout '$hook_target'\""
 "$PRS_TMUX" set-hook -g "window-resized[$hook_index]" \
-    "run-shell -b \"$dispatch_command resize '#{hook_window}'\""
+    "run-shell -b \"$dispatch_command resize '$hook_target'\""
 "$PRS_TMUX" set-hook -g "after-new-window[$hook_index]" \
-    "run-shell -b \"$dispatch_command init '#{hook_window}'\""
+    "run-shell -b \"$dispatch_command init '$hook_target'\""
 "$PRS_TMUX" set-hook -g "session-created[$hook_index]" \
-    "run-shell -b \"$dispatch_command init '#{hook_window}'\""
+    "run-shell -b \"$dispatch_command init '$hook_target'\""
 "$PRS_TMUX" set-hook -g "window-linked[$hook_index]" \
-    "run-shell -b \"$dispatch_command init '#{hook_window}'\""
+    "run-shell -b \"$dispatch_command init '$hook_target'\""
 
 # Explicit command hooks feed the same state machine. Duplicate notifications
 # are safe because last-applied-layout makes them no-ops.
@@ -42,7 +42,7 @@ for layout_hook in \
     after-select-layout
 do
     "$PRS_TMUX" set-hook -g "${layout_hook}[$hook_index]" \
-        "run-shell -b \"$dispatch_command layout '#{hook_window}'\""
+        "run-shell -b \"$dispatch_command layout '$hook_target'\""
 done
 
 # Window IDs are server-global. De-duplicating them avoids reinitializing a
