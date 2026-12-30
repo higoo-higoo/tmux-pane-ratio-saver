@@ -1,16 +1,12 @@
 # tmux-pane-ratio-saver
 
 `tmux-pane-ratio-saver` keeps the split ratios of panes when the outer tmux
-window changes size. It supports horizontal, vertical, and arbitrarily nested
-classic tiled layouts.
+window changes size. It supports horizontal, vertical, and nested tiled layouts.
 
 ![demo](./media/demo.gif)
 
-The plugin always scales from the last user-defined reference layout. It does
-not feed a rounded result into the next resize, so repeatedly growing and
-shrinking a window does not accumulate drift. Manual pane operations such as
-`resize-pane`, `split-window`, `kill-pane`, `select-layout`, `swap-pane`, and
-`rotate-window` become the new reference instead of being undone.
+The plugin always scales from the last user-defined reference layout.
+Manual pane operations such as `resize-pane`, `split-window`, `kill-pane`, `select-layout`, `swap-pane`, and `rotate-window` become the new reference.
 
 ## Requirements
 
@@ -33,9 +29,6 @@ For a manual installation, clone the repository and source its entrypoint:
 ```tmux
 run-shell '/path/to/tmux-pane-ratio-saver/tmux-pane-ratio-saver.tmux'
 ```
-
-The entrypoint can be run again when reloading tmux configuration. Reloading
-replaces only the plugin's indexed hooks and preserves existing references.
 
 ## Configuration
 
@@ -65,11 +58,6 @@ Resizing while a pane is zoomed is deferred so the plugin does not unzoom it.
 The reference layout is restored by the first layout hook after unzooming. If a
 window is temporarily too small, the reference is retained and is used again
 when space is available.
-
-Only tmux's classic tiled layout syntax is accepted. Floating panes and unknown
-future layout formats fail open: the plugin leaves the current layout alone.
-Applying a layout may update tmux's internal old-layout history, so exact
-preservation of `select-layout -o` history is not supported.
 
 ## Development
 

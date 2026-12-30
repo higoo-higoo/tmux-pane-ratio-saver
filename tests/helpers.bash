@@ -34,7 +34,9 @@ window_option() {
 }
 
 window_layout() {
-  tmux_test display-message -p -t "$1" '#{window_layout}'
+  local layout
+  layout=$(tmux_test display-message -p -t "$1" '#{window_layout}') || return 1
+  printf '%s\n' "$layout" | awk -v mode=serialize -f "$ROOT/lib/scale-layout.awk"
 }
 
 option_equals() {

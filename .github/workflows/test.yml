@@ -20,6 +20,8 @@ jobs:
             tmux-version: "3.4"
           - os: ubuntu-24.04
             tmux-version: "3.7c"
+          - os: ubuntu-24.04
+            tmux-version: "3.8"
     runs-on: ${{ matrix.os }}
 
     steps:
