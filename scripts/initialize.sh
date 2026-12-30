@@ -21,6 +21,8 @@ quote_shell_word() {
 
 dispatch_command=$(quote_shell_word "$SCRIPT_DIR/dispatch.sh")
 hook_index=9871
+# Command and session hooks may only provide the window through their context.
+hook_target='#{?hook_window,#{hook_window},#{window_id}}'
 
 "$PRS_TMUX" set-hook -g "window-layout-changed[$hook_index]" \
     "run-shell -b \"$dispatch_command layout '$hook_target'\""
